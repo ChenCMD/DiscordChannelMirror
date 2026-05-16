@@ -1,0 +1,53 @@
+// For format details, see https://aka.ms/devcontainer.json. For config options, see the
+// README at: https://github.com/devcontainers/templates/tree/main/src/rust
+{
+    "name": "Devcontainer Scala",
+    // Or use a Dockerfile or Docker Compose file. More info: https://containers.dev/guide/dockerfile
+    "build": {
+        "dockerfile": "Dockerfile"
+    },
+    "features": {
+        "ghcr.io/devcontainers-extra/features/sbt-sdkman:2": {
+            "version": "latest",
+            "jdkVersion": "21"
+        },
+        "ghcr.io/devcontainers/features/docker-outside-of-docker:1": {
+            "version": "latest",
+            "moby": true,
+            "dockerDashComposeVersion": "v2",
+            "installDockerBuildx": true,
+            "installDockerComposeSwitch": true
+        },
+        "ghcr.io/devcontainers/features/node:2.0.0": {},
+        "ghcr.io/anthropics/devcontainer-features/claude-code:1": {},
+        "ghcr.io/jsburckhardt/devcontainer-features/codex:1": {}
+    },
+    "customizations": {
+        "vscode": {
+            "extensions": [
+                "streetsidesoftware.code-spell-checker",
+                "GitHub.copilot",
+                "Anthropic.claude-code",
+                "openai.chatgpt",
+                "scalameta.metals"
+            ],
+            "settings": {
+                "files.eol": "\n",
+                "files.insertFinalNewline": true,
+                "files.trimFinalNewlines": true,
+                "files.trimTrailingWhitespace": true,
+                "editor.formatOnSave": true
+            },
+            "java.jdt.ls.java.home": "/docker-java-home"
+        }
+    },
+    "mounts": [
+        "source=claudeconfig-${devcontainerId},target=/home/vscode/.claude,type=volume",
+        "source=codexconfig-${devcontainerId},target=/home/vscode/.codex,type=volume",
+        "source=commandhistory-${devcontainerId},target=/commandhistory,type=volume"
+    ],
+    "containerEnv": {
+        "CLAUDE_CONFIG_DIR": "/home/vscode/.claude"
+    },
+    "postCreateCommand": "sudo ln -sf /usr/local/sdkman/candidates/sbt/current/bin/sbt /usr/local/bin/sbt"
+}
