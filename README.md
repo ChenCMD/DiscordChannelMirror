@@ -169,3 +169,30 @@ Message Content Intent は Discord Developer Portal で有効化する必要が�
 - Bot に送信権限がない場合はログ出力する
 - 1 件のミラー送信失敗で Bot 全体を停止しない
 - 1 つの送信先で失敗しても、他の送信先へのミラーは継続する
+
+## Docker
+
+サーバー機上で Docker イメージをビルドして実行できます。
+
+```bash
+docker build -t discord-channel-mirror:local .
+```
+
+```bash
+docker run --rm \
+  -e DISCORD_BOT_TOKEN=your-discord-bot-token \
+  discord-channel-mirror:local
+```
+
+バックグラウンドで実行する場合:
+
+```bash
+docker run -d \
+  --name discord-channel-mirror \
+  --restart unless-stopped \
+  -e DISCORD_BOT_TOKEN=your-discord-bot-token \
+  discord-channel-mirror:local
+```
+
+この Bot は Discord Gateway へ接続するアプリケーションのため、公開ポートはありません。
+`DISCORD_BOT_TOKEN` が未設定の場合、起動時にエラー終了します。
